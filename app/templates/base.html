@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}FollowUp{% endblock %}</title>
+</head>
+<body>
+<nav>
+    <a href="{{ url_for('main.home') }}">Home</a>
+
+    {% if current_user.is_authenticated %}
+        <span style="margin-left:10px;">Logged in as {{ current_user.email }}</span>
+        <a style="margin-left:10px;" href="{{url_for('auth.logout') }}">Logout</a>
+    {% else %}
+        <a style="margin-left:10px;" href="{{url_for('auth.login') }}">Login</a>
+        <a style="margin-left:10px;" href="{{url_for('auth.register') }}">Register</a>
+    {% endif %}
+</nav>
+
+<hr />
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<ul>
+    {% for category, messages in messages %}
+    <li><strong>{{ category }}:</strong>{{ message }}</li>
+    {% endfor %}
+</ul>
+<hr />
+{% endif %}
+{% endwith %}
+
+{% block content %}{% endblock %}
+</body>
+</html>

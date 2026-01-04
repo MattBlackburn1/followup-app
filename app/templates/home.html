@@ -1,12 +1,13 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>FollowUp</title>
-</head>
-<body>
+{% extends "base.html" %}
+{% block title %}FollowUp{% endblock %}
+
+{% block content %}
 <h1>FollowUp</h1>
 <p>Your calm job-application tracker (local dev).</p>
-</body>
-</html>
+
+{% if current_user.is_authenticated %}
+<p>You're logged in.</p>
+{% else %}
+<p>You're not logged in.</p>
+{% endif %}
+{% endblock %}
